@@ -5,4 +5,8 @@ NSGA-II,nsga2_front_warm_seed3.csv,123,3103829,3103829
 MOEA/D,moead_warm_seed1_front.csv,3185,1945232,1945223
 MOEA/D,moead_warm_seed2_front.csv,2930,1988168,1988164
 MOEA/D,moead_warm_seed3_front.csv,3348,1119274,1119249
-KOMBINUAR,6 ekzekutime,190,3340450,3340449
+CMA-ES eps,cmaes_w0_front.csv,262,3503359,3503358
+CMA-ES eps,cmaes_w1_front.csv,387,3681013,3681011
+CMA-ES eps,cmaes_w2_front.csv,412,3670554,3670552
+CMA-ES eps,cmaes_w3_front.csv,258,3366754,3366754
+KOMBINUAR,10 frontet,444,3683520,3683519

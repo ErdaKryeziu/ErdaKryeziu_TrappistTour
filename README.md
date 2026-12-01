@@ -43,11 +43,13 @@ Një zgjidhje është e vlefshme (feasible) vetëm nëse të dyja plotësohen.
 
 ## Qasja
 
-1. Baseline: random search (Dita 2).
-2. NSGA-II (pygmo).
-3. Algoritëm i dytë për krahasim.
-4. NSGA-II i ndihmuar nga model zëvendësues (surrogate), i trajnuar në GPU.
-5. Krahasim me hypervolume dhe analizë e kompleksitetit.
+1. Baseline: random search.
+2. NSGA-II, MOEA/D dhe NSPSO (pygmo), me random keys për sekuencën, penalizim
+   për kufizimin e yllit dhe nisje të ngrohtë nga zgjidhja shembull e ESA-s.
+3. CMA-ES me ε-kufizim për të përmirësuar frontin e kombinuar.
+4. Zgjedhja e 100 zgjidhjeve finale me programim dinamik (kufiri i ESA-s).
+5. Krahasim me hypervolume, renditje në leaderboard-in e SpOC 2022 dhe
+   analizë e kompleksitetit.
 
 ## Struktura e repo-s
 
@@ -71,6 +73,14 @@ Në Kaggle (Internet = On):
     MAMBA_ROOT_PREFIX=/kaggle/temp/mroot /kaggle/temp/mm/bin/micromamba run -n old python scripts/smoke_test.py
     MAMBA_ROOT_PREFIX=/kaggle/temp/mroot /kaggle/temp/mm/bin/micromamba run -n old python scripts/day2_sampling.py 1000
 
+Eksperimentet (shembuj; secili argument shpjegohet në krye të skriptës):
+
+    R="MAMBA_ROOT_PREFIX=/kaggle/temp/mroot /kaggle/temp/mm/bin/micromamba run -n old python"
+    $R scripts/day3_nsga2.py 100000000 100 1 7 warm      # NSGA-II, 7 orë
+    $R scripts/run_moo.py moead warm 1 36200000 7.5      # MOEA/D (ose nspso)
+    $R scripts/eps_cmaes.py 0 4 1 6                      # CMA-ES, punëtori 0 nga 4
+    python scripts/combine_fronts.py                     # fronti final (vetëm numpy)
+
 Rezultati i pritur i smoke test-it për vektorin shembull (udp.example()):
 ΔV = 2378.992 m/s dhe T = 3469.83 ditë.
 
@@ -92,4 +102,25 @@ rastësishëm, ndërsa 27 numrat e tjerë uniformisht brenda kufijve.
   (zgjidhja shembull e ESA-s ka ΔV = 2379 m/s), prandaj duhen algoritme të
   mençur. Ky rezultat shërben si pikë krahasimi.
 
-Rezultatet e tjera do të plotësohen pas eksperimenteve.
+### Ekzekutimet e gjata (~36.2 milion vlerësime, warm start, 3 seed-e)
+
+| Algoritmi | Seed 1 | Seed 2 | Seed 3 | Mesatarja ± devijimi |
+|---|---|---|---|---|
+| NSGA-II | 2 116 564 | 2 539 844 | 3 103 829 | 2 586 746 ± 495 301 |
+| MOEA/D | 1 945 223 | 1 988 164 | 1 119 249 | 1 684 212 ± 489 743 |
+| NSPSO | 64 155 | – | – | 64 155 |
+
+NSGA-II pa warm start (seed 1): HV 9 808.
+
+### Rezultati final
+
+CMA-ES me ε-kufizim (4 procese × 6 orë) e përmirësoi frontin e kombinuar.
+Fronti final me 100 zgjidhje (`results/final_front_100.csv`):
+
+- **HV = 3 683 519**, që do të renditej **i 10-ti nga 20** në SpOC 2022
+  (vendi 1: 5 870 437; vendi 10: 3 440 254; vendi 9: 4 161 633).
+- ΔV minimale: 277 m/s; T minimale: 2 040 ditë.
+
+![Krahasimi final](results/final_comparison.png)
+
+Detajet: `results/final_summary.csv` dhe raporti në `report/`.
