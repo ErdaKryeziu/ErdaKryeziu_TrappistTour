@@ -55,7 +55,7 @@ Një zgjidhje është e vlefshme (feasible) vetëm nëse të dyja plotësohen.
 
 - src/ : kodi burimor (UDP zyrtare dhe funksionet ndihmëse)
 - scripts/ : skriptat për mjedisin dhe eksperimentet
-- notebooks/ : notebooks (Kaggle)
+- notebooks/ : notebook-ët e Kaggle-it
 - results/ : rezultatet e eksperimenteve
 - report/ : raporti final
 
@@ -120,7 +120,16 @@ Fronti final me 100 zgjidhje (`results/final_front_100.csv`):
 - **HV = 3 683 519**, që do të renditej **i 10-ti nga 20** në SpOC 2022
   (vendi 1: 5 870 437; vendi 10: 3 440 254; vendi 9: 4 161 633).
 - ΔV minimale: 277 m/s; T minimale: 2 040 ditë.
+- Një raund i dytë i CMA-ES (seed 2, 4 × 6 orë) e rriti HV-në vetëm deri në
+  3 710 700 (+0.7%) për procesin më të mirë, pra metoda ka konvergjuar.
 
 ![Krahasimi final](results/final_comparison.png)
 
-Detajet: `results/final_summary.csv` dhe raporti në `report/`.
+Detajet: `results/final_summary.csv`.
+
+## Raporti
+
+- [report/Raporti_TrappistTour_ErdaKryeziu.pdf](report/Raporti_TrappistTour_ErdaKryeziu.pdf)
+- [report/Raporti_TrappistTour_ErdaKryeziu.docx](report/Raporti_TrappistTour_ErdaKryeziu.docx)
+
+Ekzekutimet në Kaggle: `notebooks/02_kaggle_eksperimentet.ipynb`.
