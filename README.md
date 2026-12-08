@@ -130,6 +130,5 @@ Detajet: `results/final_summary.csv`.
 ## Raporti
 
 - [report/Raporti_TrappistTour_ErdaKryeziu.pdf](report/Raporti_TrappistTour_ErdaKryeziu.pdf)
-- [report/Raporti_TrappistTour_ErdaKryeziu.docx](report/Raporti_TrappistTour_ErdaKryeziu.docx)
 
 Ekzekutimet në Kaggle: `notebooks/02_kaggle_eksperimentet.ipynb`.
